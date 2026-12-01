@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Customers — R. K. Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23A63BFF'/%3E%3Ctext x='50' y='66' font-size='40' font-family='Arial,sans-serif' font-weight='800' fill='white' text-anchor='middle'%3ERK%3C/text%3E%3C/svg%3E">
+<style id="authGate">html{visibility:hidden}</style>
+<script>(function(){try{var s=JSON.parse(sessionStorage.getItem('rk_admin_session')||'null');if(!s||s.until<Date.now()){location.replace('admin-login.html?next='+encodeURIComponent(location.pathname.split('/').pop()||'index.html'));}}catch(e){location.replace('admin-login.html');}})();</script>
+
+<link rel="stylesheet" href="admin.css">
+</head>
+
+<body data-page="customers">
+<div class="admin-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Admin navigation">
+    <a class="a-logo" href="index.html"><span class="a-mark">RK</span><span class="a-logo-text">R. K. Admin</span></a>
+    <form class="side-search" id="sideSearch" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" placeholder="Search orders..." aria-label="Search orders" autocomplete="off">
+    </form>
+    <nav class="side-nav">
+      <a class="side-link " href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</a>
+      <a class="side-link " href="admin-orders.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2l1.5 4h9L18 2M4 6h16l-1.5 14h-13z"/></svg>Orders</a>
+      <a class="side-link " href="admin-products.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Products</a>
+      <a class="side-link active" href="admin-customers.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M22 21c0-3-2-5-5-5.7"/></svg>Customers</a>
+    </nav>
+    <div class="side-sep"></div>
+    <nav class="side-nav">
+      <a class="side-link " href="admin-settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</a>
+      <a class="side-link" href="../index.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>View store</a>
+    </nav>
+    <div class="side-user">
+      <div class="avatar" id="adminAvatar">RK</div>
+      <div><div class="su-name" data-admin-name>Owner</div><a class="su-sub" href="admin-settings.html">Account settings</a></div>
+      <button class="icon-btn" id="signOutBtn" title="Sign out" aria-label="Sign out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
+    </div>
+  </aside>
+  <div class="a-main">
+    <header class="a-top">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">&#9776;</button>
+      <div><h1 class="a-title">Customers</h1><div class="a-sub">Customers, newsletter subscribers and restock requests.</div></div>
+      <div class="a-actions"><button class="btn outline" id="exportBtn">Export CSV</button></div>
+    </header>
+    <main class="a-content">
+      <div class="panel">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="customers" role="tab">Customers</button>
+          <button class="tab" data-tab="news" role="tab">Newsletter</button>
+          <button class="tab" data-tab="notify" role="tab">Restock requests</button>
+        </div>
+        <div id="tabCustomers"></div>
+        <div id="tabNews" hidden></div>
+        <div id="tabNotify" hidden></div>
+      </div>
+
+    </main>
+  </div>
+</div>
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+<div id="modalRoot"></div>
+<script src="admin.js"></script>
+</body>
+</html>
