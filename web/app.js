@@ -1,4 +1,36 @@
-// ===== Product catalog (single source of truth) =====
+import { createClient } from '@supabase/supabase-js'
+
+export const supabase = createClient(
+  import.meta.env.VITE_SUPABASE_URL,        // Next.js: process.env.NEXT_PUBLIC_SUPABASE_URL
+  import.meta.env.VITE_SUPABASE_ANON_KEY    // Next.js: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+)// ===== Product catalog (single source of truth) =====
+import { useEffect, useState } from 'react'
+import { supabase } from './lib/supabase'
+
+export default function Posts() {
+  const [posts, setPosts] = useState([])
+
+  useEffect(() => {
+    // initial load
+    supabase.from('posts').select('*').order('created_at', { ascending: false })
+      .then(({ data }) => setPosts(data || []))
+
+    // realtime subscription
+    const channel = supabase
+      .channel('posts-changes')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'posts' },
+        (payload) => {
+          if (payload.eventType === 'INSERT') setPosts(p => [payload.new, ...p])
+          if (payload.eventType === 'UPDATE') setPosts(p => p.map(x => x.id === payload.new.id ? payload.new : x))
+          if (payload.eventType === 'DELETE') setPosts(p => p.filter(x => x.id !== payload.old.id))
+        })
+      .subscribe()
+
+    return () => supabase.removeChannel(channel)
+  }, [])
+
+  return posts.map(p => <h2 key={p.id}>{p.title}</h2>)
+}
 const CATALOG = [
   { id:"rtx-4070", name:"NVIDIA GeForce RTX 4070 12GB", brand:"GIGABYTE", cat:"Graphics Cards", price:52990, was:59990, img:"images/placeholder.svg", stockQty:14, rating:4.6, reviewCount:128, gallery:["images/placeholder.svg","images/placeholder.svg","images/placeholder.svg"], desc:"12GB GDDR6X graphics card built for 1440p and entry 4K gaming with DLSS 3 support." },
   { id:"rtx-4060ti", name:"NVIDIA GeForce RTX 4060 Ti 8GB", brand:"ASUS", cat:"Graphics Cards", price:38990, was:42990, img:"images/placeholder.svg", stockQty:22, rating:4.4, reviewCount:96, gallery:["images/placeholder.svg","images/placeholder.svg","images/placeholder.svg"], desc:"Efficient 1440p performer with 8GB GDDR6 and dual-fan cooling." },
